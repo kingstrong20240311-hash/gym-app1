@@ -38,6 +38,12 @@ function normalizeTokenInfo(loginRes: ILoginRes): IAuthLoginRes {
   const refreshExpiresIn = loginRes.refreshExpiresIn
 
   if (accessToken) {
+    if (!isDoubleTokenMode) {
+      return {
+        token: accessToken,
+        expiresIn: accessExpiresIn || DEFAULT_ACCESS_EXPIRES_IN,
+      }
+    }
     return {
       accessToken,
       refreshToken,
@@ -291,7 +297,11 @@ export const useTokenStore = defineStore(
       }
 
       if (!isDoubleTokenMode) {
-        return isSingleTokenRes(tokenInfo.value) ? tokenInfo.value.token : ''
+        if (isSingleTokenRes(tokenInfo.value)) {
+          return tokenInfo.value.token
+        }
+        // 兼容历史缓存结构（single 模式下保存了 accessToken）
+        return isDoubleTokenRes(tokenInfo.value) ? tokenInfo.value.accessToken : ''
       }
       else {
         return isDoubleTokenRes(tokenInfo.value) ? tokenInfo.value.accessToken : ''
@@ -309,7 +319,10 @@ export const useTokenStore = defineStore(
         return isDoubleTokenRes(tokenInfo.value) && !!tokenInfo.value.accessToken
       }
       else {
-        return isSingleTokenRes(tokenInfo.value) && !!tokenInfo.value.token
+        if (isSingleTokenRes(tokenInfo.value)) {
+          return !!tokenInfo.value.token
+        }
+        return isDoubleTokenRes(tokenInfo.value) && !!tokenInfo.value.accessToken
       }
     })
 

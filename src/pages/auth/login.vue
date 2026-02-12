@@ -74,6 +74,41 @@ function getLoginPayload() {
   }
 }
 
+async function validateLoginForm() {
+  // 优先使用组件表单校验；若页面未挂载 wd-form，则降级到手动校验
+  const formResult = await formRef.value?.validate()
+  if (formResult) {
+    return !!formResult.valid
+  }
+
+  const account = form.value.account.trim()
+  if (!account) {
+    uni.showToast({
+      title: '请输入用户名或邮箱',
+      icon: 'none',
+    })
+    return false
+  }
+
+  if (loginType.value === 'password' && !form.value.password) {
+    uni.showToast({
+      title: '请输入密码',
+      icon: 'none',
+    })
+    return false
+  }
+
+  if (loginType.value === 'code' && !form.value.verifyCode.trim()) {
+    uni.showToast({
+      title: '请输入验证码',
+      icon: 'none',
+    })
+    return false
+  }
+
+  return true
+}
+
 function redirectAfterLogin() {
   const { query } = currRoute()
   const redirect = query.redirect
@@ -102,8 +137,8 @@ async function doLogin() {
     redirectAfterLogin()
     return
   }
-  const formResult = await formRef.value?.validate()
-  if (!formResult?.valid) {
+  const isValid = await validateLoginForm()
+  if (!isValid) {
     return
   }
   if (loginType.value === 'code') {
