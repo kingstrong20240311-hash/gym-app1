@@ -10,9 +10,9 @@ export interface ISingleTokenRes {
 // 双Token响应类型
 export interface IDoubleTokenRes {
   accessToken: string
-  refreshToken: string
+  refreshToken?: string
   accessExpiresIn: number // 访问令牌有效期(秒)
-  refreshExpiresIn: number // 刷新令牌有效期(秒)
+  refreshExpiresIn?: number // 刷新令牌有效期(秒)
 }
 
 /**
@@ -29,6 +29,19 @@ export interface IUserInfoRes {
   nickname: string
   avatar?: string
   [key: string]: any // 允许其他扩展字段
+}
+
+/**
+ * 登录接口返回（兼容 token + 用户信息 同返回）
+ */
+export interface ILoginRes extends Partial<ISingleTokenRes>, Partial<IDoubleTokenRes> {
+  access_token?: string
+  refresh_token?: string
+  expires_in?: number
+  token_type?: string
+  userInfo?: IUserInfoRes
+  user?: IUserInfoRes
+  [key: string]: any
 }
 
 // 认证存储数据结构
@@ -93,5 +106,5 @@ export function isSingleTokenRes(tokenRes: IAuthLoginRes): tokenRes is ISingleTo
  * @returns 是否为双Token响应
  */
 export function isDoubleTokenRes(tokenRes: IAuthLoginRes): tokenRes is IDoubleTokenRes {
-  return 'accessToken' in tokenRes && 'refreshToken' in tokenRes
+  return 'accessToken' in tokenRes
 }

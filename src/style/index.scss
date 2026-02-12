@@ -1,5 +1,6 @@
 // 测试用的 iconfont，可生效
 // @import './iconfont.css';
+@import './material-icons.css';
 
 .test {
   // 可以通过 @apply 多个样式封装整体样式
@@ -11,11 +12,26 @@
 
 :root,
 page {
+  font-family:
+    Inter, 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Source Han Sans SC', sans-serif;
+
   // 修改按主题色
   // --wot-color-theme: #37c2bc;
 
   // 修改按钮背景色
   // --wot-button-primary-bg-color: green;
+}
+
+// 避免表单元素在 content-box 下因 padding/border 触发宽度溢出
+page,
+view,
+form,
+label,
+input,
+textarea,
+button {
+  box-sizing: border-box;
+  font-family: inherit;
 }
 
 /*

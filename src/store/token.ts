@@ -1,7 +1,7 @@
 import type {
   ILoginForm,
 } from '@/api/login'
-import type { IAuthLoginRes } from '@/api/types/login'
+import type { IAuthLoginRes, ILoginRes, IUserInfoRes } from '@/api/types/login'
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue' // 修复：导入 computed
 import {
@@ -15,6 +15,9 @@ import { isDoubleTokenRes, isSingleTokenRes } from '@/api/types/login'
 import { isDoubleTokenMode } from '@/utils'
 import { useUserStore } from './user'
 
+const DEFAULT_ACCESS_EXPIRES_IN = 60 * 60 * 24 * 7
+const DEFAULT_REFRESH_EXPIRES_IN = 60 * 60 * 24 * 30
+
 // 初始化状态
 const tokenInfoState = isDoubleTokenMode
   ? {
@@ -27,6 +30,35 @@ const tokenInfoState = isDoubleTokenMode
       token: '',
       expiresIn: 0,
     }
+
+function normalizeTokenInfo(loginRes: ILoginRes): IAuthLoginRes {
+  const accessToken = loginRes.accessToken || loginRes.access_token
+  const refreshToken = loginRes.refreshToken || loginRes.refresh_token
+  const accessExpiresIn = loginRes.accessExpiresIn || loginRes.expiresIn || loginRes.expires_in
+  const refreshExpiresIn = loginRes.refreshExpiresIn
+
+  if (accessToken) {
+    return {
+      accessToken,
+      refreshToken,
+      accessExpiresIn: accessExpiresIn || DEFAULT_ACCESS_EXPIRES_IN,
+      refreshExpiresIn: refreshExpiresIn || DEFAULT_REFRESH_EXPIRES_IN,
+    }
+  }
+
+  if (loginRes.token) {
+    return {
+      token: loginRes.token,
+      expiresIn: loginRes.expiresIn || DEFAULT_ACCESS_EXPIRES_IN,
+    }
+  }
+
+  throw new Error('登录接口未返回可用 token')
+}
+
+function getLoginUserInfo(loginRes: ILoginRes): IUserInfoRes | undefined {
+  return loginRes.userInfo || loginRes.user
+}
 
 export const useTokenStore = defineStore(
   'token',
@@ -62,9 +94,15 @@ export const useTokenStore = defineStore(
       else if (isDoubleTokenRes(val)) {
         // 双token模式
         const accessExpireTime = now + val.accessExpiresIn * 1000
-        const refreshExpireTime = now + val.refreshExpiresIn * 1000
         uni.setStorageSync('accessTokenExpireTime', accessExpireTime)
-        uni.setStorageSync('refreshTokenExpireTime', refreshExpireTime)
+
+        if (val.refreshToken && val.refreshExpiresIn) {
+          const refreshExpireTime = now + val.refreshExpiresIn * 1000
+          uni.setStorageSync('refreshTokenExpireTime', refreshExpireTime)
+        }
+        else {
+          uni.removeStorageSync('refreshTokenExpireTime')
+        }
       }
     }
 
@@ -103,10 +141,15 @@ export const useTokenStore = defineStore(
      * 登录成功后处理逻辑
      * @param tokenInfo 登录返回的token信息
      */
-    async function _postLogin(tokenInfo: IAuthLoginRes) {
+    async function _postLogin(tokenInfo: IAuthLoginRes, loginUserInfo?: IUserInfoRes) {
       setTokenInfo(tokenInfo)
       const userStore = useUserStore()
-      await userStore.fetchUserInfo()
+      if (loginUserInfo) {
+        userStore.setUserInfo(loginUserInfo)
+      }
+      else {
+        await userStore.fetchUserInfo()
+      }
     }
 
     /**
@@ -120,7 +163,9 @@ export const useTokenStore = defineStore(
       try {
         const res = await _login(loginForm)
         console.log('普通登录-res: ', res)
-        await _postLogin(res)
+        const tokenData = normalizeTokenInfo(res)
+        const userInfo = getLoginUserInfo(res)
+        await _postLogin(tokenData, userInfo)
         uni.showToast({
           title: '登录成功',
           icon: 'success',
@@ -153,7 +198,9 @@ export const useTokenStore = defineStore(
         console.log('微信登录-code: ', code)
         const res = await _wxLogin(code)
         console.log('微信登录-res: ', res)
-        await _postLogin(res)
+        const tokenData = normalizeTokenInfo(res)
+        const userInfo = getLoginUserInfo(res)
+        await _postLogin(tokenData, userInfo)
         uni.showToast({
           title: '登录成功',
           icon: 'success',
@@ -218,8 +265,9 @@ export const useTokenStore = defineStore(
         const refreshToken = tokenInfo.value.refreshToken
         const res = await _refreshToken(refreshToken)
         console.log('刷新token-res: ', res)
-        setTokenInfo(res)
-        return res
+        const normalizedToken = normalizeTokenInfo(res)
+        setTokenInfo(normalizedToken)
+        return normalizedToken
       }
       catch (error) {
         console.error('刷新token失败:', error)

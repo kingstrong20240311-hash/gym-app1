@@ -51,8 +51,9 @@ const httpInterceptor = {
     // 3. 添加 token 请求头标识
     const tokenStore = useTokenStore()
     const token = tokenStore.updateNowTime().validToken
+    const hasAuthorizationHeader = Object.keys(options.header).some(key => key.toLowerCase() === 'authorization')
 
-    if (token) {
+    if (token && !hasAuthorizationHeader) {
       options.header.Authorization = `Bearer ${token}`
     }
     return options

@@ -1,11 +1,13 @@
-import type { IAuthLoginRes, ICaptcha, IDoubleTokenRes, IUpdateInfo, IUpdatePassword, IUserInfoRes } from './types/login'
+import type { ICaptcha, ILoginRes, IUpdateInfo, IUpdatePassword, IUserInfoRes } from './types/login'
 import { http } from '@/http/http'
+import { encryptOAuth2Password, getOAuth2BasicAuthorization } from '@/utils/oauth2'
 
 /**
  * 登录表单
  */
 export interface ILoginForm {
-  username: string
+  username?: string
+  email?: string
   password: string
 }
 
@@ -21,8 +23,51 @@ export function getCode() {
  * 用户登录
  * @param loginForm 登录表单
  */
-export function login(loginForm: ILoginForm) {
-  return http.post<IAuthLoginRes>('/auth/login', loginForm)
+function requestOAuth2Token(formBody: string) {
+  return new Promise<ILoginRes>((resolve, reject) => {
+    uni.request({
+      url: '/oauth2/token',
+      method: 'POST',
+      data: formBody,
+      header: {
+        'Authorization': getOAuth2BasicAuthorization(),
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      success(res) {
+        const data = res.data as any
+        if (res.statusCode >= 200 && res.statusCode < 300) {
+          if (data?.access_token) {
+            resolve(data)
+            return
+          }
+          if (data?.data?.access_token) {
+            resolve(data.data)
+            return
+          }
+        }
+        reject(data)
+      },
+      fail(err) {
+        reject(err)
+      },
+    })
+  })
+}
+
+export async function login(loginForm: ILoginForm) {
+  const username = loginForm.username || loginForm.email
+  if (!username) {
+    throw new Error('登录参数缺少 username/email')
+  }
+
+  const encryptedPassword = await encryptOAuth2Password(loginForm.password)
+  const formBody = [
+    'grant_type=password',
+    `username=${encodeURIComponent(username)}`,
+    `password=${encodeURIComponent(encryptedPassword)}`,
+  ].join('&')
+
+  return requestOAuth2Token(formBody)
 }
 
 /**
@@ -30,7 +75,11 @@ export function login(loginForm: ILoginForm) {
  * @param refreshToken 刷新token
  */
 export function refreshToken(refreshToken: string) {
-  return http.post<IDoubleTokenRes>('/auth/refreshToken', { refreshToken })
+  const formBody = [
+    'grant_type=refresh_token',
+    `refresh_token=${encodeURIComponent(refreshToken)}`,
+  ].join('&')
+  return requestOAuth2Token(formBody)
 }
 
 /**
@@ -81,5 +130,5 @@ export function getWxCode() {
  * @returns Promise 包含登录结果
  */
 export function wxLogin(data: { code: string }) {
-  return http.post<IAuthLoginRes>('/auth/wxLogin', data)
+  return http.post<ILoginRes>('/auth/wxLogin', data)
 }

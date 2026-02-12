@@ -13,6 +13,7 @@ import {
 } from 'unocss'
 
 export default defineConfig({
+  dark: 'class',
   presets: [
     presetUni({
       attributify: false,
@@ -69,7 +70,14 @@ export default defineConfig({
   ],
   shortcuts: [
     {
-      center: 'flex justify-center items-center',
+      'center': 'flex justify-center items-center',
+      // security-login-center 语义化样式快捷类
+      'login-panel':
+        'bg-login-surface border border-login-primary/10 rounded-login-xl',
+      'login-input':
+        'w-full pl-11 pr-4 py-4 bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 rounded-login-xl',
+      'login-btn-primary':
+        'w-full bg-login-primary text-login-bg-dark font-bold py-4 rounded-login-xl shadow-login-primary',
     },
   ],
   // 动态图标需要在这里配置，或者写在vue页面中注释掉
@@ -93,7 +101,22 @@ export default defineConfig({
   theme: {
     colors: {
       /** 主题色，用法如: text-primary */
-      primary: 'var(--wot-color-theme,#0957DE)',
+      'primary': '#2bee6c',
+      'primary-hover': '#25d962',
+      'background-light': '#f6f8f6',
+      'background-dark': '#102216',
+      'surface-dark': '#152a1d',
+    },
+    fontFamily: {
+      sans:
+        'Inter, "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", sans-serif',
+      display:
+        'Inter, "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", sans-serif',
+    },
+    borderRadius: {
+      'xl': '0.75rem',
+      '2xl': '1rem',
+      '3xl': '1.5rem',
     },
     fontSize: {
       /** 提供更小号的字体，用法如：text-2xs */
