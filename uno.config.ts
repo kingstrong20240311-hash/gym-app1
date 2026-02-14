@@ -84,6 +84,10 @@ export default defineConfig({
   safelist: [
     'i-carbon-code',
     'i-carbon-home',
+    'i-carbon-calendar',
+    'i-carbon-group',
+    'i-carbon-task',
+    'i-carbon-chart-line',
     'i-carbon-user',
     'i-carbon-ibm-watson-language-translator',
   ],
@@ -97,19 +101,23 @@ export default defineConfig({
     ],
     ['pt-safe', { 'padding-top': 'env(safe-area-inset-top)' }],
     ['pb-safe', { 'padding-bottom': 'env(safe-area-inset-bottom)' }],
+    [
+      'page-shell',
+      { height: 'calc(100vh - 64px - env(safe-area-inset-bottom))' },
+    ],
   ],
   theme: {
     colors: {
       /** 主题色，用法如: text-primary */
       'primary': '#2bee6c',
+      'text-secondary': '#9db9a6',
       'primary-hover': '#25d962',
       'background-light': '#f6f8f6',
-      'background-dark': '#102216',
-      'surface-dark': '#152a1d',
+      'background-dark': '#111813',
+      'surface-dark': '#1A261E',
     },
     fontFamily: {
-      sans:
-        'Inter, "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", sans-serif',
+      sans: 'Inter, "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", sans-serif',
       display:
         'Inter, "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", sans-serif',
     },

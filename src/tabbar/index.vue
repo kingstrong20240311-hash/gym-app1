@@ -2,7 +2,6 @@
 // i-carbon-code
 import { customTabbarEnable, needHideNativeTabbar, tabbarCacheEnable } from './config'
 import { tabbarList, tabbarStore } from './store'
-import TabbarItem from './TabbarItem.vue'
 
 // #ifdef MP-WEIXIN
 // 将自定义节点设置成虚拟的（去掉自定义组件包裹层），更加接近Vue组件的表现，能更好的使用flex属性
@@ -69,66 +68,64 @@ onMounted(() => {
   })
 })
 // #endif
-const activeColor = 'var(--wot-color-theme, #1890ff)'
-const inactiveColor = '#666'
-function getColorByIndex(index: number) {
-  return tabbarStore.curIdx === index ? activeColor : inactiveColor
+function isActive(index: number) {
+  return tabbarStore.curIdx === index
 }
 </script>
 
 <template>
-  <view v-if="customTabbarEnable" class="h-50px pb-safe">
-    <view class="border-and-fixed bg-white" @touchmove.stop.prevent>
-      <view class="h-50px flex items-center">
-        <view
-          v-for="(item, index) in tabbarList" :key="index"
-          class="flex flex-1 flex-col items-center justify-center"
-          :style="{ color: getColorByIndex(index) }"
-          @click="handleClick(index)"
-        >
-          <view v-if="item.isBulge" class="relative">
-            <!-- 中间一个鼓包tabbarItem的处理 -->
-            <view class="bulge">
-              <TabbarItem :item="item" :index="index" class="text-center" is-bulge />
-            </view>
-          </view>
-          <TabbarItem v-else :item="item" :index="index" class="relative px-3 text-center" />
-        </view>
+  <view v-if="customTabbarEnable" class="h-64px pb-safe">
+    <view class="custom-tabbar" @touchmove.stop.prevent>
+      <view
+        v-for="(item, index) in tabbarList"
+        :key="index"
+        class="tabbar-item"
+        :class="isActive(index) ? 'is-active' : 'is-inactive'"
+        @click="handleClick(index)"
+      >
+        <view class="text-22px leading-none" :class="[item.icon]" />
+        <text class="text-[10px] font-medium leading-none">
+          {{ item.text }}
+        </text>
       </view>
-
-      <view class="pb-safe" />
     </view>
   </view>
 </template>
 
 <style scoped lang="scss">
-.border-and-fixed {
+.custom-tabbar {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
-  z-index: 1000;
-  border-top: 1px solid #eee;
+  z-index: 50;
+  margin: 0 auto;
+  display: flex;
+  width: 100%;
+  max-width: 750rpx;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+  background: rgb(21 42 29 / 0.92);
+  padding: 24rpx 48rpx;
+  backdrop-filter: blur(16px);
   box-sizing: border-box;
 }
-// 中间鼓包的样式
-.bulge {
-  position: absolute;
-  top: -20px;
-  left: 50%;
-  transform-origin: top center;
-  transform: translateX(-50%) scale(0.5) translateY(-33%);
+
+.tabbar-item {
   display: flex;
+  flex: 1;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 250rpx;
-  height: 250rpx;
-  border-radius: 50%;
-  background-color: #fff;
-  box-shadow: inset 0 0 0 1px #fefefe;
+  gap: 6rpx;
+}
 
-  &:active {
-    // opacity: 0.8;
-  }
+.is-active {
+  color: var(--wot-color-theme, #19e65e);
+}
+
+.is-inactive {
+  color: rgb(148 163 184 / 0.9);
 }
 </style>
