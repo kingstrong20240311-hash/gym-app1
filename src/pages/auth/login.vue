@@ -7,6 +7,7 @@ import { LOGIN_PAGE, REGISTER_PAGE } from '@/router/config'
 import { useTokenStore } from '@/store/token'
 import { isPageTabbar } from '@/tabbar/store'
 import { currRoute, ensureDecodeURIComponent, HOME_PAGE } from '@/utils'
+import { safeAreaInsets } from '@/utils/systemInfo'
 
 definePage({
   style: {
@@ -26,6 +27,7 @@ const form = ref({
 })
 const loading = ref(false)
 const rememberMe = ref(true)
+const safeAreaTop = `${safeAreaInsets?.top ?? 0}px`
 
 const formRules = computed<FormRules>(() => ({
   account: [
@@ -173,7 +175,7 @@ function goRegister() {
     class="login-screen flex flex-col bg-background-light text-slate-900 font-display dark:bg-background-dark dark:text-slate-100"
   >
     <!-- Status Bar Spacer (iOS Style) -->
-    <view class="h-12 w-full" />
+    <view class="w-full" :style="{ height: safeAreaTop }" />
     <!-- Header Section: Deep Green Gradient -->
     <view class="login-hero relative w-full flex flex-col items-center justify-center overflow-hidden">
       <view class="gradient-bg absolute inset-0" />
@@ -190,7 +192,7 @@ function goRegister() {
         <view
           class="mb-4 h-16 w-16 flex items-center justify-center rounded-xl bg-primary shadow-lg shadow-primary/20"
         >
-          <span class="material-icons text-4xl text-background-dark">fitness_center</span>
+          <span class="i-material-symbols-fitness-center text-4xl text-background-dark" />
         </view>
         <h1 class="mb-1 text-2xl text-white font-bold tracking-tight">
           私教管理系统
@@ -242,8 +244,8 @@ function goRegister() {
               class="pointer-events-none absolute inset-y-0 left-0 z-0 flex items-center pl-4"
             >
               <span
-                class="material-icons text-xl text-slate-400 transition-colors dark:text-slate-500 group-focus-within:text-primary"
-              >person_outline</span>
+                class="i-material-symbols-person-outline text-xl text-slate-400 transition-colors dark:text-slate-500 group-focus-within:text-primary"
+              />
             </view>
             <input
               v-model.trim="form.account"
@@ -262,8 +264,8 @@ function goRegister() {
               class="pointer-events-none absolute inset-y-0 left-0 z-0 flex items-center pl-4"
             >
               <span
-                class="material-icons text-xl text-slate-400 transition-colors dark:text-slate-500 group-focus-within:text-primary"
-              >lock_outline</span>
+                class="i-material-symbols-lock-outline text-xl text-slate-400 transition-colors dark:text-slate-500 group-focus-within:text-primary"
+              />
             </view>
             <input
               v-model="form.password"
@@ -276,7 +278,7 @@ function goRegister() {
               <view
                 class="text-slate-400 transition-colors dark:text-slate-500 hover:text-primary"
               >
-                <span class="material-icons text-xl">visibility_off</span>
+                <span class="i-material-symbols-visibility-off text-xl" />
               </view>
             </view>
           </view>
@@ -290,8 +292,8 @@ function goRegister() {
               class="pointer-events-none absolute inset-y-0 left-0 z-0 flex items-center pl-4"
             >
               <span
-                class="material-icons text-xl text-slate-400 transition-colors dark:text-slate-500 group-focus-within:text-primary"
-              >verified_user</span>
+                class="i-material-symbols-verified-user text-xl text-slate-400 transition-colors dark:text-slate-500 group-focus-within:text-primary"
+              />
             </view>
             <input
               v-model.trim="form.verifyCode"
@@ -316,9 +318,9 @@ function goRegister() {
                 "
               />
               <span
-                class="material-icons absolute inset-0 flex items-center justify-center text-base text-white transition-opacity"
+                class="i-material-symbols-check absolute inset-0 flex items-center justify-center text-base text-white transition-opacity"
                 :class="rememberMe ? 'opacity-100' : 'opacity-0'"
-              >check</span>
+              />
             </view>
             <span
               class="ml-2 text-sm text-slate-600 font-medium dark:text-slate-400"
@@ -334,7 +336,7 @@ function goRegister() {
           class="mt-4 w-full flex items-center justify-center rounded-xl bg-primary py-4 text-background-dark font-bold shadow-lg shadow-primary/20 transition-all active:scale-[0.98] space-x-2 hover:bg-primary/90"
           @click="doLogin"
         >
-          <span class="material-icons">login</span>
+          <span class="i-material-symbols-login" />
           <span>{{
             loginType === 'password' ? '立即登录' : '验证码登录'
           }}</span>

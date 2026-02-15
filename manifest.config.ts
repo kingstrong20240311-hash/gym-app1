@@ -29,6 +29,8 @@ export default defineManifestConfig({
   'versionCode': '100',
   'transformPx': false,
   'locale': VITE_FALLBACK_LOCALE, // 'zh-Hans'
+  // 开启微信小程序暗黑模式能力（支持 prefers-color-scheme）
+  'darkmode': true,
   'h5': {
     router: {
       base: VITE_APP_PUBLIC_BASE,

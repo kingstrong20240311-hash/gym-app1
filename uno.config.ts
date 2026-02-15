@@ -13,6 +13,7 @@ import {
 } from 'unocss'
 
 export default defineConfig({
+  // 统一使用 class 策略，跨端通过根节点挂载 dark 类驱动 dark: 变体
   dark: 'class',
   presets: [
     presetUni({

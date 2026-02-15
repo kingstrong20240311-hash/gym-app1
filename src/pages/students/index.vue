@@ -1,10 +1,14 @@
 <script lang="ts" setup>
+import { safeAreaInsets } from '@/utils/systemInfo'
+
 definePage({
   style: {
     navigationBarTitleText: '学员',
     navigationStyle: 'custom',
   },
 })
+
+const safeAreaTop = `${safeAreaInsets?.top ?? 0}px`
 </script>
 
 <template>
@@ -12,7 +16,8 @@ definePage({
     class="relative mx-auto max-w-md min-h-screen w-full flex flex-col overflow-x-hidden shadow-2xl page-shell dark:bg-background-dark dark:text-white"
   >
     <view
-      class="sticky top-0 z-40 border-b border-slate-200 bg-background-light px-4 pb-4 pt-12 backdrop-blur-md dark:border-white/5 dark:bg-background-dark"
+      class="sticky top-0 z-40 border-b border-slate-200 bg-background-light px-4 pb-4 pt-4 backdrop-blur-md dark:border-white/5 dark:bg-background-dark"
+      :style="{ paddingTop: `calc(${safeAreaTop} + 1rem)` }"
     >
       <view class="mb-4 flex items-center justify-between">
         <h1 class="text-2xl font-bold tracking-tight">
@@ -21,15 +26,13 @@ definePage({
         <view
           class="bg-surface-light size-10 flex items-center justify-center border border-slate-200 rounded-full text-primary transition-colors dark:border-white/10 dark:bg-surface-dark hover:bg-slate-50 dark:hover:bg-white/5"
         >
-          <text class="material-symbols-outlined">person_add</text>
+          <text class="i-material-symbols-person-add text-[22px]" />
         </view>
       </view>
       <view class="relative">
         <text
-          class="material-symbols-outlined absolute left-3 top-1/2 text-[20px] text-slate-400 -translate-y-1/2"
-        >
-          search
-        </text>
+          class="i-material-symbols-search absolute left-3 top-1/2 text-[20px] text-slate-400 -translate-y-1/2"
+        />
         <input
           class="bg-surface-light h-10 w-full rounded-xl border-none pl-10 pr-4 text-sm ring-1 ring-slate-200 dark:bg-surface-dark placeholder:text-slate-400 focus:ring-2 dark:ring-white/10 focus:ring-primary dark:placeholder:text-slate-500"
           placeholder="搜索姓名、目标..."
@@ -94,9 +97,7 @@ definePage({
             <view
               class="absolute size-5 flex items-center justify-center rounded-full bg-amber-400 text-white ring-2 ring-white -bottom-1 -right-1 dark:ring-surface-dark"
             >
-              <text class="material-symbols-outlined text-[12px]">
-                priority_high
-              </text>
+              <text class="i-material-symbols-priority-high text-[12px]" />
             </view>
           </view>
           <view class="flex flex-1 flex-col gap-1">
@@ -190,9 +191,7 @@ definePage({
               >
                 <text>FMS: 16分</text>
                 <text class="flex items-center text-[10px] text-primary">
-                  <text class="material-symbols-outlined mr-0.5 text-[10px]">
-                    arrow_upward
-                  </text>2
+                  <text class="i-material-symbols-arrow-upward mr-0.5 text-[10px]" />2
                 </text>
               </view>
             </view>
@@ -223,9 +222,7 @@ definePage({
               >
                 <text>FMS: 14分</text>
                 <text class="flex items-center text-[10px] text-primary">
-                  <text class="material-symbols-outlined mr-0.5 text-[10px]">
-                    arrow_upward
-                  </text>1
+                  <text class="i-material-symbols-arrow-upward mr-0.5 text-[10px]" />1
                 </text>
               </view>
             </view>
@@ -258,9 +255,7 @@ definePage({
               >
                 <text>FMS: 17分</text>
                 <text class="flex items-center text-[10px] text-slate-400">
-                  <text class="material-symbols-outlined mr-0.5 text-[10px]">
-                    remove
-                  </text>0
+                  <text class="i-material-symbols-remove mr-0.5 text-[10px]" />0
                 </text>
               </view>
             </view>
@@ -307,9 +302,7 @@ definePage({
               <view class="flex items-center gap-1 text-slate-500 font-medium">
                 <text>FMS: 12分</text>
                 <text class="flex items-center text-[10px] text-red-400">
-                  <text class="material-symbols-outlined mr-0.5 text-[10px]">
-                    arrow_downward
-                  </text>1
+                  <text class="i-material-symbols-arrow-downward mr-0.5 text-[10px]" />1
                 </text>
               </view>
             </view>

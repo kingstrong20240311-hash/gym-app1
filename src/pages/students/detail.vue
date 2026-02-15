@@ -1,21 +1,26 @@
 <script lang="ts" setup>
+import { safeAreaInsets } from '@/utils/systemInfo'
+
 definePage({
   style: {
     navigationBarTitleText: '学员',
     navigationStyle: 'custom',
   },
 })
+
+const safeAreaTop = `${safeAreaInsets?.top ?? 0}px`
 </script>
 
 <template>
   <view
     class="sticky top-0 z-50 border-b border-[#3b5443]/30 border-b-solid bg-background-dark/95 backdrop-blur-sm"
+    :style="{ paddingTop: safeAreaTop }"
   >
     <view class="mx-auto max-w-md w-full flex items-center justify-between p-4">
       <view
         class="active:bg-surface-highlight size-10 flex shrink-0 items-center justify-center rounded-full text-white transition-colors"
       >
-        <text class="material-symbols-outlined">arrow_back</text>
+        <text class="i-material-symbols-arrow-back" />
       </view>
       <h2
         class="flex-1 pr-2 text-center text-lg text-white font-bold leading-tight tracking-wide"
@@ -26,7 +31,7 @@ definePage({
         <view
           class="active:bg-surface-highlight size-10 flex cursor-pointer items-center justify-center rounded-full text-white transition-colors"
         >
-          <text class="material-symbols-outlined">more_horiz</text>
+          <text class="i-material-symbols-more-horiz" />
         </view>
       </view>
     </view>
@@ -85,9 +90,7 @@ definePage({
             </view>
           </view>
           <view class="rounded-lg bg-primary/10 p-2">
-            <text class="material-symbols-outlined text-primary">
-              pending_actions
-            </text>
+            <text class="i-material-symbols-pending-actions text-primary" />
           </view>
         </view>
         <view class="space-y-2">
@@ -128,9 +131,7 @@ definePage({
           class="bg-surface-highlight/30 flex items-center justify-between border-b border-[#3b5443]/30 border-b-solid px-4 py-3"
         >
           <view class="flex items-center gap-2">
-            <text class="material-symbols-outlined text-sm text-primary">
-              monitor_heart
-            </text>
+            <text class="i-material-symbols-monitor-heart text-sm text-primary" />
             <h3 class="text-sm text-white font-bold">
               inBody 身体数据
             </h3>
@@ -262,7 +263,7 @@ definePage({
             <view
               class="h-12 w-12 flex items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-black"
             >
-              <text class="material-symbols-outlined">fitness_center</text>
+              <text class="i-material-symbols-fitness-center" />
             </view>
             <view>
               <p class="mb-0.5 text-xs text-text-secondary font-medium">
@@ -277,10 +278,8 @@ definePage({
             </view>
           </view>
           <text
-            class="material-symbols-outlined text-text-secondary transition-transform group-hover:translate-x-1"
-          >
-            chevron_right
-          </text>
+            class="i-material-symbols-chevron-right text-text-secondary transition-transform group-hover:translate-x-1"
+          />
         </view>
       </view>
       <view>
@@ -328,9 +327,7 @@ definePage({
               </view>
               <view class="mt-3 border-t border-[#3b5443]/30 border-t-solid pt-3">
                 <view class="mb-2 flex items-center gap-1.5">
-                  <text class="material-symbols-outlined text-sm text-red-400">
-                    report_problem
-                  </text>
+                  <text class="i-material-symbols-report-problem text-sm text-red-400" />
                   <text class="text-xs text-red-400 font-bold">
                     风险提示 Risk
                   </text>
@@ -414,19 +411,19 @@ definePage({
       <view
         class="min-w-[60px] flex flex-col items-center justify-center gap-1 text-text-secondary transition-colors active:text-white"
       >
-        <text class="material-symbols-outlined text-2xl">calendar_month</text>
+        <text class="i-material-symbols-calendar-month text-2xl" />
         <text class="text-[10px] font-medium">预约</text>
       </view>
       <view
         class="min-w-[60px] flex flex-col items-center justify-center gap-1 text-text-secondary transition-colors active:text-white"
       >
-        <text class="material-symbols-outlined text-2xl">clinical_notes</text>
+        <text class="i-material-symbols-clinical-notes text-2xl" />
         <text class="text-[10px] font-medium">评估</text>
       </view>
       <view
         class="hover:bg-primary-dark h-12 flex flex-1 items-center justify-center gap-2 rounded-xl bg-primary text-base text-black font-bold shadow-lg shadow-primary/20 transition-all active:scale-[0.98]"
       >
-        <text class="material-symbols-outlined">play_circle</text>
+        <text class="i-material-symbols-play-circle" />
         开始上课
       </view>
     </view>
